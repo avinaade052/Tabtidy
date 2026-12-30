@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 56px; }
+.topbar, .heading-row, .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.topbar { margin-bottom: 30px; color: #526078; }
+.brand { color: #1d4ed8; font-size: 24px; font-weight: 750; text-decoration: none; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 4px; font-size: clamp(24px, 4vw, 32px); }
+h2 { margin-bottom: 14px; font-size: 20px; }
+.panel, .link-card { padding: 22px; border: 1px solid #dce3ee; border-radius: 12px; background: white; box-shadow: 0 4px 16px #1720330b; }
+.panel { margin-bottom: 26px; }
+label { display: block; margin: 14px 0 5px; font-weight: 650; }
+input, textarea, button { width: 100%; padding: 10px 12px; border-radius: 7px; font: inherit; }
+input, textarea { border: 1px solid #c5cfdd; background: white; color: inherit; }
+textarea { min-height: 84px; resize: vertical; }
+button { border: 0; background: #1d4ed8; color: white; cursor: pointer; font-weight: 650; }
+button:hover { background: #1e40af; }
+button.secondary { width: auto; background: #475569; }
+.actions { justify-content: flex-start; margin-top: 18px; }
+.actions button { width: auto; }
+.heading-row { margin-bottom: 16px; }
+.heading-row p { margin-bottom: 0; color: #526078; }
+.heading-row #search { max-width: 290px; }
+.entries { margin-top: 34px; }
+.muted, #status { color: #526078; }
+.link-list { display: grid; gap: 12px; }
+.link-card h3 { margin: 0 0 4px; font-size: 18px; }
+.link-card h3 a { color: #1d4ed8; overflow-wrap: anywhere; }
+.link-url, .purpose, .collection { margin: 4px 0 0; overflow-wrap: anywhere; }
+.purpose { white-space: pre-wrap; }
+.collection { color: #526078; font-size: 14px; }
+.card-actions { display: flex; gap: 8px; margin-top: 14px; }
+.card-actions button { width: auto; padding: 7px 11px; }
+.card-actions .danger { background: #b42318; }
+.edit-form { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e3e8f0; }
+#status { min-height: 24px; }
+#status.error { color: #b42318; }
+
+@media (max-width: 560px) {
+  .heading-row { align-items: stretch; flex-direction: column; }
+  .heading-row #search { max-width: none; }
+  .actions { align-items: stretch; flex-direction: column; }
+  .actions button { width: 100%; }
+}

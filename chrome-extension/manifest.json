@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "TabTidy Bubble",
+  "version": "1.1.0",
+  "description": "Save links to TabTidy from a floating bubble.",
+  "permissions": ["storage", "contextMenus", "alarms", "activeTab"],
+  "host_permissions": [
+    "http://127.0.0.1:5000/*",
+    "https://tabtidy-we7v.onrender.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "TabTidy" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"] }],
+  "commands": {
+    "save-page": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "Save this page to TabTidy" }
+  }
+}

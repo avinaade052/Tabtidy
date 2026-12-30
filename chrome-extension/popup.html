@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabTidy</title>
+  <style>
+    body { width: 320px; max-height: 560px; overflow-y: auto; margin: 0; padding: 18px; color: #172033; font: 14px system-ui, sans-serif; }
+    h1 { margin: 0 0 14px; font-size: 20px; }
+    h2 { margin: 18px 0 8px; font-size: 16px; }
+    label { display: block; margin: 12px 0 5px; font-weight: 600; }
+    input, select, textarea, button { box-sizing: border-box; width: 100%; padding: 9px; font: inherit; }
+    input, select, textarea { border: 1px solid #cbd5e1; border-radius: 6px; }
+    textarea { min-height: 64px; resize: vertical; }
+    button { margin-top: 10px; border: 0; border-radius: 6px; background: #1d4ed8; color: white; cursor: pointer; }
+    button.secondary { background: #475569; }
+    #status { min-height: 20px; margin: 12px 0 0; overflow-wrap: anywhere; }
+    #link-list { margin: 0; padding-left: 20px; }
+    #link-list li { margin: 10px 0; }
+    #link-list a { overflow-wrap: anywhere; }
+    .purpose, .collection { display: block; color: #475569; }
+  </style>
+</head>
+<body>
+  <h1>TabTidy</h1>
+  <label for="server">Backend</label>
+  <select id="server">
+    <option value="http://127.0.0.1:5000">Local computer</option>
+    <option value="https://tabtidy-we7v.onrender.com">Hosted server</option>
+  </select>
+  <form id="auth-form">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password (at least 10 characters)</label>
+    <input id="password" type="password" autocomplete="current-password" minlength="10" required>
+    <button type="submit" data-mode="login">Log in</button>
+    <button class="secondary" type="submit" data-mode="register">Create account</button>
+  </form>
+  <section id="signed-in" hidden>
+    <button id="logout" class="secondary">Log out</button>
+    <form id="link-form">
+      <label for="link-url">Link</label>
+      <input id="link-url" type="url" placeholder="https://example.com" required>
+      <label for="link-name">Name</label>
+      <input id="link-name" type="text" maxlength="200" required>
+      <label for="link-purpose">Purpose</label>
+      <textarea id="link-purpose" maxlength="500" placeholder="Why are you saving this?"></textarea>
+      <label for="link-collection">Collection</label>
+      <input id="link-collection" type="text" maxlength="80" value="Inbox">
+      <button type="submit">Save link</button>
+    </form>
+    <h2>Recently saved</h2>
+    <ul id="link-list"></ul>
+  </section>
+  <p id="status" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

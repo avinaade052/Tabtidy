@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabTidy — Link dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">TabTidy</a>
+      <span>Save links with a reason</span>
+    </header>
+
+    <section id="auth-view" class="panel">
+      <h1>Your link library</h1>
+      <p>Log in or create an account to manage your saved links and purposes.</p>
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="10" required>
+        <div class="actions">
+          <button type="submit" data-mode="login">Log in</button>
+          <button class="secondary" type="submit" data-mode="register">Create account</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="heading-row">
+        <div>
+          <h1>My saved links</h1>
+          <p>Each entry is private to the account you logged in with.</p>
+        </div>
+        <button id="logout" class="secondary">Log out</button>
+      </div>
+
+      <section class="panel">
+        <h2>Add a link</h2>
+        <form id="link-form">
+          <label for="link-url">URL</label>
+          <input id="link-url" type="url" placeholder="https://example.com" required>
+          <label for="link-name">Name</label>
+          <input id="link-name" type="text" maxlength="200" required>
+          <label for="link-purpose">Purpose</label>
+          <textarea id="link-purpose" maxlength="500" placeholder="Why are you saving this link?"></textarea>
+          <label for="link-collection">Collection</label>
+          <input id="link-collection" type="text" maxlength="80" value="Inbox">
+          <button type="submit">Save link</button>
+        </form>
+      </section>
+
+      <section class="entries">
+        <div class="heading-row">
+          <h2>All links</h2>
+          <input id="search" type="search" placeholder="Search links or purposes" aria-label="Search links">
+        </div>
+        <p id="count" class="muted"></p>
+        <div id="link-list" class="link-list"></div>
+      </section>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
