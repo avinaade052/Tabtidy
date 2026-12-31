@@ -17,7 +17,16 @@ assert c.get("/static/dashboard.css").status_code == 200
 assert c.post("/api/register", json={"email": "alice+tabtidy@gmail.com", "password": "longpassword1"}).status_code == 201
 assert c.post("/api/register", json={"email": "bob@example.org", "password": "longpassword1"}).status_code == 201
 assert c.post("/api/register", json={"email": "ALICE+TABTIDY@GMAIL.COM", "password": "longpassword1"}).status_code == 409
-login = c.post("/api/login", json={"email": "a@x.co", "password": "longpassword1"})
+assert c.get("/api/me").status_code == 401
+assert c.get("/api/me", headers=a).get_json()["email"] == "a@x.co"
+assert c.patch("/api/me", json={"current_password": "wrongpassword", "email": "new@x.co"}, headers=a).status_code == 401
+assert c.patch("/api/me", json={"current_password": "longpassword1", "email": "b@x.co"}, headers=a).status_code == 409
+changed = c.patch("/api/me", json={"current_password": "longpassword1", "email": "new@x.co"}, headers=a)
+assert changed.status_code == 200 and changed.get_json()["email"] == "new@x.co"
+assert c.post("/api/login", json={"email": "new@x.co", "password": "longpassword1"}).status_code == 200
+assert c.patch("/api/me", json={"current_password": "longpassword1", "new_password": "newlongpassword1"}, headers=a).status_code == 200
+assert c.post("/api/login", json={"email": "new@x.co", "password": "newlongpassword1"}).status_code == 200
+login = c.post("/api/login", json={"email": "new@x.co", "password": "newlongpassword1"})
 assert login.status_code == 200 and login.get_json()["token"]
 link = {"url": "example.com/a", "name": "Ex", "use_case": "Research"}
 r = c.post("/api/links", json=link, headers=a); assert r.status_code == 201

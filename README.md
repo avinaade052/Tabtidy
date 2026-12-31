@@ -43,7 +43,8 @@ Registration accepts normal email addresses from any provider, including
 plus-addresses. Email matching is case-insensitive. Each account sees only its
 own links. If an address is already registered, log in rather than creating a
 second account. This version does not send verification or password-reset
-emails.
+emails. After signing in, **Account settings** displays the account email and
+lets the user change email or password after confirming the current password.
 
 ## Free public setup (Render + Neon)
 

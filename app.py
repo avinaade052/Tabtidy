@@ -130,6 +130,44 @@ def login():
     return session_for(user)
 
 
+@app.get("/api/me")
+@auth()
+def current_user():
+    return jsonify(email=g.user.email)
+
+
+@app.patch("/api/me")
+@auth()
+def update_current_user():
+    data = body()
+    current_password = str(data.get("current_password") or "")
+    if not check_password_hash(g.user.password, current_password):
+        return err("Current password is incorrect", 401)
+
+    email = None
+    if "email" in data:
+        email = text(data, "email", 254).lower()
+        if "@" not in email:
+            return err("Enter a valid email address")
+
+    new_password = str(data.get("new_password") or "")
+    if "new_password" in data and len(new_password) < 10:
+        return err("New password must be at least 10 characters")
+    if email is None and "new_password" not in data:
+        return err("Enter a new email or password")
+
+    if email is not None:
+        g.user.email = email
+    if "new_password" in data:
+        g.user.password = generate_password_hash(new_password)
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        return err("Email already registered", 409)
+    return jsonify(email=g.user.email)
+
+
 @app.get("/api/links")
 @auth()
 def list_links():

@@ -2,6 +2,7 @@ const authView = document.querySelector('#auth-view');
 const dashboardView = document.querySelector('#dashboard-view');
 const authForm = document.querySelector('#auth-form');
 const linkForm = document.querySelector('#link-form');
+const accountForm = document.querySelector('#account-form');
 const linkList = document.querySelector('#link-list');
 const status = document.querySelector('#status');
 const count = document.querySelector('#count');
@@ -147,6 +148,11 @@ async function loadLinks() {
   renderLinks(links);
 }
 
+async function loadAccount() {
+  const account = await request('/api/me');
+  document.querySelector('#account-email').textContent = account.email;
+}
+
 authForm.addEventListener('submit', async event => {
   event.preventDefault();
   const mode = event.submitter.dataset.mode;
@@ -165,8 +171,39 @@ authForm.addEventListener('submit', async event => {
     localStorage.setItem(TOKEN_KEY, token);
     document.querySelector('#password').value = '';
     setLoggedIn(true);
-    await loadLinks();
+    await Promise.all([loadLinks(), loadAccount()]);
     showStatus('Signed in.');
+  } catch (error) {
+    showStatus(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+accountForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = accountForm.querySelector('button[type="submit"]');
+  const currentPassword = document.querySelector('#current-password');
+  const newEmail = document.querySelector('#new-email');
+  const newPassword = document.querySelector('#new-password');
+  const updates = { current_password: currentPassword.value };
+  if (newEmail.value.trim()) updates.email = newEmail.value.trim();
+  if (newPassword.value) updates.new_password = newPassword.value;
+  if (!updates.email && !updates.new_password) {
+    showStatus('Enter a new email or password to update.', true);
+    return;
+  }
+
+  button.disabled = true;
+  showStatus('Updating account…');
+  try {
+    const account = await request('/api/me', {
+      method: 'PATCH',
+      body: JSON.stringify(updates)
+    });
+    document.querySelector('#account-email').textContent = account.email;
+    accountForm.reset();
+    showStatus('Account updated.');
   } catch (error) {
     showStatus(error.message, true);
   } finally {
@@ -215,7 +252,7 @@ search.addEventListener('input', () => {
 
 if (token) {
   setLoggedIn(true);
-  loadLinks().catch(error => {
+  Promise.all([loadLinks(), loadAccount()]).catch(error => {
     localStorage.removeItem(TOKEN_KEY);
     token = null;
     setLoggedIn(false);

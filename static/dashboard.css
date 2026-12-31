@@ -16,6 +16,8 @@ h1 { margin-bottom: 4px; font-size: clamp(24px, 4vw, 32px); }
 h2 { margin-bottom: 14px; font-size: 20px; }
 .panel, .link-card { padding: 22px; border: 1px solid #dce3ee; border-radius: 12px; background: white; box-shadow: 0 4px 16px #1720330b; }
 .panel { margin-bottom: 26px; }
+.account-settings summary { cursor: pointer; font-weight: 700; }
+.account-settings p { margin: 14px 0 0; }
 label { display: block; margin: 14px 0 5px; font-weight: 650; }
 input, textarea, button { width: 100%; padding: 10px 12px; border-radius: 7px; font: inherit; }
 input, textarea { border: 1px solid #c5cfdd; background: white; color: inherit; }

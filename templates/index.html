@@ -37,6 +37,21 @@
         <button id="logout" class="secondary">Log out</button>
       </div>
 
+      <details class="panel account-settings">
+        <summary>Account settings</summary>
+        <p>Signed in as <strong id="account-email"></strong></p>
+        <p class="muted">Leave the new email or password blank to keep it unchanged. Your current password is required. This app does not send password-reset emails.</p>
+        <form id="account-form">
+          <label for="current-password">Current password</label>
+          <input id="current-password" type="password" autocomplete="current-password" required>
+          <label for="new-email">New email (optional)</label>
+          <input id="new-email" type="email" autocomplete="email" maxlength="254">
+          <label for="new-password">New password (optional, at least 10 characters)</label>
+          <input id="new-password" type="password" autocomplete="new-password" minlength="10">
+          <button type="submit">Update account</button>
+        </form>
+      </details>
+
       <section class="panel">
         <h2>Add a link</h2>
         <form id="link-form">
