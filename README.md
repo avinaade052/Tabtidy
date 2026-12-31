@@ -45,27 +45,34 @@ own links. If an address is already registered, log in rather than creating a
 second account. This version does not send verification or password-reset
 emails.
 
-## Make the app public
+## Free public setup (Render + Neon)
 
 `127.0.0.1` is reachable only from the computer running Flask. To let people
-use TabTidy from other browsers, deploy the repository as a public HTTPS web
-service and connect it to a persistent PostgreSQL database:
+use TabTidy from other browsers without paying, keep the web service on
+Render's Free plan and use a Neon Free PostgreSQL database. The free plans have
+limits: Render spins down an idle web service, so the first visit may be slow;
+Neon scales database compute to zero while idle. Check the providers' current
+limits before relying on this for important data.
 
 1. Push this project to a Git repository and connect that repository to Render.
    `render.yaml` defines the web service, generated `SECRET_KEY`, and health
    check. It does not create a database or select a database plan.
-2. Create a persistent Render PostgreSQL database and set the web service's
-   `DATABASE_URL` to its internal connection string. Do not use SQLite on an
-   ephemeral web service; its local file is not shared between instances and
-   may be erased.
-3. Deploy and open the service's HTTPS URL. Users can register there; their
+2. Create a free project in [Neon](https://neon.com/). In the Neon Console,
+   click **Connect**, select the default branch/database/role, and copy the
+   pooled PostgreSQL connection string.
+3. In the Render web service's **Environment** settings, add `DATABASE_URL`
+   and paste the Neon connection string as its value. Keep the connection
+   string private; do not put it in this repository. Do not use SQLite on
+   Render's ephemeral filesystem because its local file can be erased.
+4. Save the environment change and deploy. Open `/healthz`; it should return
+   `{"ok":true}`. Then open the service's HTTPS URL. Users can register there; their
    links are stored in the shared database but remain scoped to their own
    account.
-4. In the extension popup, select **Hosted server**. If the deployed hostname
+5. In the extension popup, select **Hosted server**. If the deployed hostname
    differs from the existing hosted URL, update the hosted option in
    `chrome-extension/popup.html`, add that origin to `host_permissions` in
    `chrome-extension/manifest.json`, and reload the extension.
 
 Local SQLite accounts and links are not automatically copied to PostgreSQL.
-Deploying the code does not publish it by itself; the repository must be
-connected to the hosting provider and deployed.
+Create the account again after connecting Neon. The no-cost setup is suitable
+for trying out TabTidy, not a guarantee of always-on production service.
